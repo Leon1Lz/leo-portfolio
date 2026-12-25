@@ -1,0 +1,18 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vercel/
+
+# Legacy unused pre-3.0 root assets folder (active assets live in public/assets/)
+/assets/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

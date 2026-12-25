@@ -1,0 +1,168 @@
+/**
+ * PART 15 & PART 16 — RESPONSIVE DESIGN & REDUCED-MOTION ACCESSIBILITY
+ * Adapts desktop, tablet, mobile, small-screen Hall of Credentials, and prefers-reduced-motion.
+ */
+
+@media (max-width: 1080px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .chamber-grid--archives,
+  .academy-grid,
+  .raven-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .armory-forge-hud {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .armory-drag-zone {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 720px) {
+  .audio-slider {
+    display: none;
+  }
+
+  .resume-summary-grid,
+  .academy-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .record-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .exp-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .chamber-topbar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .chamber-topbar__meta {
+    order: 3;
+    width: 100%;
+    text-align: left;
+  }
+
+  .kingdom-marker {
+    padding: 5px 9px 5px 5px;
+  }
+
+  .km-sub {
+    display: none;
+  }
+}
+
+/* Compact Mobile Kingdom Destination Dock (<= 480px: replaces crowded floating 3D badges) */
+@media (max-width: 480px) {
+  .kingdom-markers {
+    display: none !important;
+  }
+
+  .kingdom-mobile-dock {
+    display: flex;
+  }
+
+  .kingdom-hud__badge {
+    font-size: 10px;
+    padding: 6px 11px;
+  }
+
+  .kingdom-hover-hint {
+    display: none;
+  }
+
+  .realm-footer {
+    font-size: 9.5px;
+  }
+}
+
+/* Hall of Credentials Small-Screen Rules (Exact Lanterns Section 9) */
+@media (max-width: 819px), ((orientation: portrait) and (max-width: 1100px)), ((orientation: landscape) and (max-height: 500px)) {
+  .hall-shell {
+    --u: 1px;
+    --w: 1px;
+  }
+
+  .hall-nav {
+    height: 52px;
+    padding-inline: 14px;
+  }
+
+  .hall-logo { font-size: 16px; }
+  .hall-nav__links { display: none; }
+
+  .hall-hint {
+    top: 62px;
+    bottom: auto;
+    left: 16px;
+    right: 16px;
+    text-align: left;
+    font-size: 11px;
+  }
+
+  .hall-caption { left: 16px; bottom: 84px; }
+  .hall-kicker { font-size: 11px; white-space: normal; }
+  .hall-headline-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .hall-headline {
+    font-size: clamp(2.1rem, min(14.5vw, 13vh), 4rem);
+    line-height: 0.88;
+    white-space: normal;
+  }
+  .hall-enter-link { position: static; margin-bottom: 0; }
+
+  .hall-arrows {
+    top: auto;
+    left: 16px;
+    bottom: 22px;
+    flex-direction: row;
+    gap: 10px;
+  }
+  .hall-arrow-btn { width: 44px; height: 44px; }
+  .hall-toggle { right: 16px; bottom: 28px; }
+
+  .hall-detail__wrap {
+    padding-top: 68px;
+    padding-inline: 20px;
+    grid-template-columns: 1fr;
+    max-width: 680px;
+  }
+  .hall-detail__sticky { position: static; width: min(100%, 360px); }
+  .hall-band__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .hall-list__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .hall-hint { display: none; }
+  .hall-caption { bottom: 18px; }
+  .hall-headline { font-size: min(11vw, 22vh); white-space: nowrap; }
+  .hall-arrows { left: auto; right: 16px; bottom: 18px; }
+  .hall-toggle { top: 58px; bottom: auto; right: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

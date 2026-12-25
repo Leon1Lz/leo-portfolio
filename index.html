@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEO — The Developer's Realm | Kart Leonil T. Mendoza</title>
+  <meta name="description"
+    content="LEO (Kart Leonil T. Mendoza) — The Architect of Digital Realms. Immersive 3D medieval fantasy web developer portfolio featuring the Iron Throne Room, Guided 3D Kingdom Exploration, 3D Armory Forge, and the 3D Curved Hall of Credentials.">
+  <meta name="author" content="Kart Leonil T. Mendoza">
+  <meta name="theme-color" content="#090B10">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+
+  <!-- Open Graph & Social Share Preview Cards (LinkedIn, Messenger, Discord, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LEO — The Developer's Realm">
+  <meta property="og:title" content="LEO — The Developer's Realm | Kart Leonil T. Mendoza">
+  <meta property="og:description"
+    content="Web Developer & UI/UX Designer crafting interactive 3D and modern web experiences. Explore the Iron Throne Room, 3D Medieval Kingdom, Armory Forge, and 17 Verified Credentials.">
+  <meta property="og:image" content="/assets/images/personal-website-preview.jpg">
+  <meta property="og:image:alt" content="LEO — The Developer's Realm 3D Iron Throne Room">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LEO — The Developer's Realm | Kart Leonil T. Mendoza">
+  <meta name="twitter:description"
+    content="Interactive 3D web developer portfolio by Kart Leonil T. Mendoza featuring Three.js, GSAP, and 17 verified credentials.">
+  <meta name="twitter:image" content="/assets/images/personal-website-preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Oswald:wght@500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Critical pre-paint dark obsidian backdrop prevents any white FOUC flash on load/refresh -->
+  <style>
+    html, body { background: #090B10; color: #E6E0D2; margin: 0; padding: 0; overflow: hidden; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/interface.css">
+  <link rel="stylesheet" href="/styles/hall.css">
+  <link rel="stylesheet" href="/styles/responsive.css">
+</head>
+
+<body>
+  <a href="#main-stage" class="skip-link">Skip to Portfolio Content</a>
+
+  <!-- Original Heraldic House of LEO SVG Crest Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="sigil-lion" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.65"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 6L52 14V32C52 45 42.5 54 32 58C21.5 54 12 45 12 32V14L32 6Z" />
+      <path d="M23 19L27 14L32 18L37 14L41 19L39 24H25L23 19Z" />
+      <path d="M24 27L21 31L24 36L21 41L27 45L32 49L37 45L43 41L40 36L43 31L40 27" />
+      <path d="M27.5 31.5H29.5M34.5 31.5H36.5M32 34L30 37.5H34L32 34Z" />
+      <path d="M28 41.5L32 43.5L36 41.5" />
+    </symbol>
+  </svg>
+
+  <!-- ===================================================================
+       1. CINEMATIC CREST LOADING & OPENING INTRO OVERLAY (~2.4s)
+       =================================================================== -->
+  <div class="intro-overlay" id="intro-overlay" role="dialog" aria-modal="true" aria-label="Opening sequence">
+    <div class="intro-crest" id="intro-crest" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="58" height="58">
+        <use href="#sigil-lion" />
+      </svg>
+    </div>
+    <div class="intro-rule" id="intro-rule" aria-hidden="true"></div>
+    <div class="intro-wordmark" id="intro-wordmark">
+      <p class="intro-wordmark__title">HOUSE OF LEO</p>
+      <p class="intro-wordmark__sub">The Developer&rsquo;s Realm &middot; Entering Domain</p>
+    </div>
+    <button type="button" class="intro-skip-btn" id="intro-skip-btn">Skip Intro &rarr;</button>
+  </div>
+
+  <!-- ===================================================================
+       2. PERSISTENT CONVENTIONAL NAVIGATION BAR (ALWAYS ACCESSIBLE)
+       =================================================================== -->
+  <header class="site-header" id="site-header">
+    <button type="button" class="brand-btn" data-nav-target="throne" aria-label="LEO Home — Iron Throne Room">
+      <svg class="brand-btn__crest" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+        <use href="#sigil-lion" />
+      </svg>
+      <span class="brand-btn__text">LEO</span>
+    </button>
+
+    <nav class="nav-links" aria-label="Primary Realm Navigation">
+      <button type="button" class="nav-link is-active" data-nav-target="throne">Home</button>
+      <button type="button" class="nav-link" data-nav-target="kingdom">Kingdom</button>
+      <button type="button" class="nav-link" data-nav-target="archives">About</button>
+      <button type="button" class="nav-link" data-nav-target="armory">Skills</button>
+      <button type="button" class="nav-link" data-nav-target="kingdoms">Projects</button>
+      <button type="button" class="nav-link" data-nav-target="credentials">Credentials</button>
+      <button type="button" class="nav-link" data-nav-target="academy">Education</button>
+      <button type="button" class="nav-link" data-nav-target="record">Resume</button>
+      <button type="button" class="nav-link" data-nav-target="raven">Contact</button>
+    </nav>
+
+    <div class="header-controls">
+      <div class="audio-control" id="audio-control-wrap" aria-label="Ambient castle sound controls">
+        <button type="button" class="audio-btn" id="audio-toggle-btn" aria-pressed="false"
+          title="Toggle optional medieval ambient audio">
+          <span aria-hidden="true">&#9834;</span>
+          <span id="audio-toggle-label">Sound Off</span>
+        </button>
+        <input type="range" id="audio-volume-slider" class="audio-slider" min="0" max="100" value="35"
+          aria-label="Ambient sound volume">
+      </div>
+
+      <button type="button" class="nav-mobile-toggle" id="nav-mobile-toggle" aria-expanded="false"
+        aria-controls="mobile-nav-drawer" aria-label="Open navigation menu">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile Navigation" aria-hidden="true" hidden>
+    <button type="button" class="nav-link" data-nav-target="throne">Home</button>
+    <button type="button" class="nav-link" data-nav-target="kingdom">3D Kingdom</button>
+    <button type="button" class="nav-link" data-nav-target="archives">About Me</button>
+    <button type="button" class="nav-link" data-nav-target="armory">Skills</button>
+    <button type="button" class="nav-link" data-nav-target="kingdoms">Projects</button>
+    <button type="button" class="nav-link" data-nav-target="credentials">Credentials (17)</button>
+    <button type="button" class="nav-link" data-nav-target="academy">Education</button>
+    <button type="button" class="nav-link" data-nav-target="record">Resume PDF</button>
+    <button type="button" class="nav-link" data-nav-target="raven">Contact</button>
+  </nav>
+
+  <!-- ===================================================================
+       3. UNIFIED THREE.JS 3D ENVIRONMENT CANVAS, VIGNETTE & TRANSITION VEIL
+       =================================================================== -->
+  <div class="realm-canvas-host" id="realm-canvas-host" aria-hidden="true"></div>
+  <div class="realm-vignette" aria-hidden="true"></div>
+  <div class="scene-transition-veil" id="scene-transition-veil" aria-hidden="true"></div>
+
+  <!-- Projected 3D-to-2D Clickable Landmark Badges in Kingdom Mode -->
+  <div class="kingdom-markers" id="kingdom-markers" aria-label="Kingdom destinations" aria-hidden="true" hidden></div>
+
+  <main id="main-stage">
+    <!-- ===================================================================
+         4. HERO OVERLAY — THE IRON THRONE ROOM
+         =================================================================== -->
+    <section class="hero-overlay" id="hero-overlay" aria-labelledby="hero-title" hidden>
+      <div class="hero-card">
+        <p class="hero-kicker hero-anim">WELCOME TO MY DOMAIN</p>
+        <h1 class="hero-name hero-anim" id="hero-title">LEO</h1>
+        <p class="hero-role hero-anim">THE ARCHITECT OF DIGITAL REALMS</p>
+        <p class="hero-intro hero-anim">
+          &ldquo;A Web Developer passionate about crafting elegant, functional, and immersive digital
+          experiences.&rdquo;
+        </p>
+        <p class="hero-tagline hero-anim">Every kingdom begins with a vision.</p>
+
+        <div class="hero-actions hero-anim">
+          <button type="button" class="realm-btn realm-btn--gold" id="btn-enter-realm">
+            ENTER MY REALM &rarr;
+          </button>
+          <button type="button" class="realm-btn realm-btn--outline" id="btn-explore-work">
+            EXPLORE MY WORK
+          </button>
+        </div>
+
+        <button type="button" class="hero-replay-btn hero-anim" id="btn-replay-intro">
+          &#8634; Replay Throne Intro
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. GUIDED 3D KINGDOM OVERWORLD HUD & WEBGL FALLBACK MAP
+         =================================================================== -->
+    <section class="kingdom-hud" id="kingdom-hud" aria-label="Guided 3D Kingdom Exploration" hidden>
+      <div class="kingdom-hud__top">
+        <span class="kingdom-hud__badge">GUIDED KINGDOM EXPLORATION &middot; 7 DESTINATIONS</span>
+        <div class="kingdom-hud__actions">
+          <button type="button" class="realm-btn realm-btn--ghost realm-btn--sm" id="kingdom-reset-cam"
+            title="Reset Kingdom camera (or double-click canvas)">
+            Reset View
+          </button>
+          <button type="button" class="realm-btn realm-btn--outline realm-btn--sm" id="btn-return-throne">
+            &larr; Iron Throne
+          </button>
+        </div>
+      </div>
+
+      <!-- Automatically shown only when WebGL is unavailable -->
+      <div class="fallback-kingdom-map" id="fallback-kingdom-map" hidden></div>
+
+      <div class="kingdom-hud__bottom">
+        <!-- Compact Touch-Accessible Mobile Destination Dock (shown at <= 480px) -->
+        <div class="kingdom-mobile-dock" id="kingdom-mobile-dock" role="navigation"
+          aria-label="Kingdom destinations dock"></div>
+
+        <p class="kingdom-hover-hint" id="kingdom-hover-hint">
+          Drag to orbit &middot; Scroll to zoom &middot; Arrows / 1&ndash;7 to select a castle
+        </p>
+        <footer class="realm-footer">
+          Built with vision. Crafted with code. Remembered through creation. &middot; LEO &copy; 2026 &mdash; ALL
+          RIGHTS RESERVED.
+        </footer>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. ACCESSIBLE CHAMBER OVERLAY (ARCHIVES / ARMORY / KINGDOMS / ACADEMY / RECORD / RAVEN)
+         =================================================================== -->
+    <section class="chamber-overlay" id="chamber-overlay" aria-labelledby="chamber-topbar-title" aria-hidden="true"
+      hidden>
+      <div class="chamber-topbar">
+        <button type="button" class="realm-btn realm-btn--outline realm-btn--sm" id="chamber-back-kingdom">
+          &larr; Back to Kingdom
+        </button>
+
+        <div class="chamber-topbar__meta">
+          <h2 class="chamber-topbar__title" id="chamber-topbar-title">The Royal Archives</h2>
+          <p class="chamber-topbar__sub" id="chamber-topbar-sub">About Me</p>
+        </div>
+
+        <div class="chamber-topbar__nav">
+          <button type="button" class="chamber-step-btn" id="chamber-prev-btn" aria-label="Previous destination"
+            title="Previous chamber">&larr;</button>
+          <button type="button" class="chamber-step-btn" id="chamber-next-btn" aria-label="Next destination"
+            title="Next chamber">&rarr;</button>
+        </div>
+      </div>
+
+      <div class="chamber-scroll" id="chamber-scroll">
+        <div class="chamber-content" id="chamber-content"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. PRESERVED 3D HALL OF CREDENTIALS (LANTERNS CURVED CORRIDOR)
+         =================================================================== -->
+    <section class="hall-destination-wrap" id="hall-destination-wrap" aria-label="Hall of Credentials 3D Exhibition"
+      aria-hidden="true" hidden>
+      <div class="hall-shell" id="hall-shell" data-mode="gallery">
+        <header class="hall-nav" id="hall-nav">
+          <div class="hall-nav__left">
+            <button type="button" class="hall-logo" id="hall-logo-btn" aria-label="Return to 3D Gallery Corridor">
+              LEO &middot; Hall of Credentials
+            </button>
+            <nav class="hall-nav__links" aria-label="Hall navigation">
+              <button type="button" class="hall-nav__link" id="hall-nav-gallery">3D Gallery</button>
+              <button type="button" class="hall-nav__link" id="hall-nav-list">All 17 Credentials</button>
+              <a href="https://www.credly.com/users/kart-tena" target="_blank" rel="noopener noreferrer"
+                class="hall-nav__link">Credly &nearr;</a>
+            </nav>
+          </div>
+
+          <div class="hall-nav__right">
+            <span class="hall-nav__counter" id="hall-nav-counter">01 / 17</span>
+            <button type="button" class="hall-back-kingdom" id="hall-back-kingdom-btn">
+              &larr; Back to Kingdom
+            </button>
+          </div>
+        </header>
+
+        <div class="hall-gallery" id="hall-gallery" aria-label="Interactive 3D curved credentials corridor">
+          <div class="hall-veil" id="hall-veil" aria-hidden="true"></div>
+          <div class="hall-fallback-banner" id="hall-fallback-banner" hidden>
+            <p><strong>WebGL is unavailable on this browser.</strong> Showing the complete interactive 17-certificate
+              exhibition archive below.</p>
+          </div>
+        </div>
+
+        <div class="hall-gui" id="hall-gui">
+          <div class="hall-arrows" aria-label="Step along gallery corridor">
+            <button type="button" class="hall-arrow-btn" id="hall-prev-btn" aria-label="Previous certificate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M11 6l-6 6 6 6" />
+              </svg>
+            </button>
+            <button type="button" class="hall-arrow-btn" id="hall-next-btn" aria-label="Next certificate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="hall-hint" id="hall-hint" aria-live="polite">
+            <span class="hall-mask"><span class="hall-mask__in" id="hall-hint-1">Scroll or drag to walk
+                round</span></span>
+            <span class="hall-mask"><span class="hall-mask__in" id="hall-hint-2">Click a certificate to look
+                closer</span></span>
+          </div>
+
+          <div class="hall-toggle" role="group" aria-label="Switch between 3D Gallery and List view">
+            <button type="button" class="hall-toggle__btn is-active" id="hall-btn-gallery"
+              aria-pressed="true">GALLERY</button>
+            <button type="button" class="hall-toggle__btn" id="hall-btn-list" aria-pressed="false">LIST</button>
+          </div>
+
+          <div class="hall-caption" id="hall-caption">
+            <p class="hall-kicker">
+              <span class="hall-mask"><span class="hall-mask__in" id="hall-kicker-text">YOU ARE WALKING PAST &middot;
+                  17 VERIFIED CREDENTIALS</span></span>
+            </p>
+            <div class="hall-headline-row">
+              <h2 class="hall-headline" id="hall-headline">
+                <span class="hall-mask"><span class="hall-mask__in">HALL OF CREDENTIALS</span></span>
+              </h2>
+              <button type="button" class="hall-enter-link" id="hall-enter-list-btn">
+                <span class="hall-mask"><span class="hall-mask__in">ENTER THE COLLECTION &rarr;</span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hall-pill" id="hall-pill" aria-hidden="true">OPEN CERTIFICATE</div>
+
+        <!-- Certificate Detail Exhibition View -->
+        <section class="hall-detail" id="hall-detail" aria-labelledby="hall-detail-title" aria-hidden="true" hidden>
+          <div class="hall-detail__wrap">
+            <div class="hall-detail__left">
+              <div class="hall-detail__sticky">
+                <div class="hall-detail__frame-box" id="hall-detail-frame-box" title="Click to zoom full certificate">
+                  <img id="hall-detail-img" class="hall-detail__img" alt="Framed certificate preview" decoding="async">
+                </div>
+                <div class="hall-detail__meta-row" id="hall-detail-meta-row">
+                  <span id="hall-detail-index">01 / 17</span>
+                  <button type="button" class="hall-meta-action" id="hall-zoom-cert-btn">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <circle cx="9" cy="9" r="5.5" />
+                      <path d="M13.5 13.5L17 17M9 6.5v5M6.5 9h5" stroke-linecap="round" />
+                    </svg>
+                    <span>Zoom</span>
+                  </button>
+                  <button type="button" class="hall-meta-action" id="hall-view-in-room-btn">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <path d="M10 2.5L17 6.5V13.5L10 17.5L3 13.5V6.5L10 2.5Z" stroke-linejoin="round" />
+                      <path d="M10 17.5V10M10 10L17 6.5M10 10L3 6.5" stroke-linejoin="round" />
+                    </svg>
+                    <span>3D Hall</span>
+                  </button>
+                  <button type="button" class="hall-meta-action" id="hall-copy-cred-btn"
+                    aria-label="Copy credential details">
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hall-detail__right" id="hall-detail-right">
+              <p class="hall-detail__eyebrow" id="hall-detail-eyebrow">CERTIPORT &middot; MAY 2026 &middot; #01</p>
+              <h2 class="hall-detail__title" id="hall-detail-title">IT SPECIALIST &mdash; CLOUD COMPUTING</h2>
+              <p class="hall-detail__issuer" id="hall-detail-issuer">Issued by Certiport &mdash; Awarded to Kart Leonil
+                T. Mendoza</p>
+              <p class="hall-detail__desc" id="hall-detail-desc"></p>
+
+              <div class="hall-detail__status-line">
+                <span class="hall-detail__badge-code" id="hall-detail-code">VERIFIED CREDENTIAL &middot; #01</span>
+                <span class="hall-detail__tax" id="hall-detail-subline">Official record verifiable on Credly or national
+                  registry.</span>
+              </div>
+
+              <div class="hall-options">
+                <div class="hall-opt-group">
+                  <p class="hall-opt-label">DISPLAY MOUNT <span id="hall-mount-val">Archival Bronze Mat</span></p>
+                  <div class="hall-chips" role="group" aria-label="Certificate frame style">
+                    <button type="button" class="hall-chip is-selected" data-mount="bronze">Archival Bronze Mat</button>
+                    <button type="button" class="hall-chip" data-mount="steel">Valyrian Steel Rim</button>
+                    <button type="button" class="hall-chip" data-mount="minimal">Frameless Print</button>
+                  </div>
+                </div>
+
+                <div class="hall-opt-group">
+                  <p class="hall-opt-label">CREDENTIAL METADATA <span id="hall-track-val">Cloud Infrastructure</span>
+                  </p>
+                  <div class="hall-chips hall-chips--static" id="hall-spec-chips"></div>
+                </div>
+
+                <div class="hall-opt-group">
+                  <p class="hall-opt-label">CERTIFICATE PHOTO <span id="hall-photo-status">Generated Archival
+                      Plate</span></p>
+                  <div class="hall-chips">
+                    <label class="hall-chip hall-chip--upload" for="hall-photo-upload">
+                      <span>Preview Your Photo Here &uarr;</span>
+                    </label>
+                    <input type="file" id="hall-photo-upload" accept="image/*" hidden>
+                    <button type="button" class="hall-chip" id="hall-photo-reset" hidden>Restore Archival Plate</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hall-buy-row">
+                <button type="button" class="hall-back-btn" id="hall-detail-back-btn">&larr; HALL</button>
+                <a href="https://www.credly.com/users/kart-tena" target="_blank" rel="noopener noreferrer"
+                  class="hall-cta-btn" id="hall-verify-cta">
+                  VERIFY ON CREDLY &nearr;
+                </a>
+              </div>
+
+              <div class="hall-accordions">
+                <div class="hall-accord is-open">
+                  <button type="button" class="hall-accord__head" aria-expanded="true">
+                    <span>Competencies &amp; Focus Areas</span>
+                    <span class="hall-accord__plus" aria-hidden="true">+</span>
+                  </button>
+                  <div class="hall-accord__body">
+                    <div class="hall-accord__inner" id="hall-acc-competencies"></div>
+                  </div>
+                </div>
+
+                <div class="hall-accord">
+                  <button type="button" class="hall-accord__head" aria-expanded="false">
+                    <span>Verification &amp; Issuance Details</span>
+                    <span class="hall-accord__plus" aria-hidden="true">+</span>
+                  </button>
+                  <div class="hall-accord__body">
+                    <div class="hall-accord__inner" id="hall-acc-verification"></div>
+                  </div>
+                </div>
+
+                <div class="hall-accord">
+                  <button type="button" class="hall-accord__head" aria-expanded="false">
+                    <span>How to Add Permanent Certificate Scans</span>
+                    <span class="hall-accord__plus" aria-hidden="true">+</span>
+                  </button>
+                  <div class="hall-accord__body">
+                    <div class="hall-accord__inner" id="hall-acc-photo-guide"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hall-band" id="hall-band">
+            <h3 class="hall-band__heading">MORE CREDENTIALS</h3>
+            <div class="hall-band__row" id="hall-band-row"></div>
+          </div>
+        </section>
+
+        <!-- All 17 Certifications LIST View (Dynamic Populated Category Filters) -->
+        <section class="hall-list" id="hall-list" aria-label="All 17 certifications list view" aria-hidden="true"
+          hidden>
+          <div class="hall-list__head">
+            <div>
+              <p class="hall-list__kicker">COMPLETE ARCHIVE &middot; KART LEONIL T. MENDOZA</p>
+              <h3 class="hall-list__title">HALL OF CREDENTIALS &mdash; ALL 17</h3>
+            </div>
+            <div class="hall-list__filters" id="hall-list-filters" role="group"
+              aria-label="Filter credentials by category"></div>
+          </div>
+          <div class="hall-list__grid" id="hall-list-grid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       8. MODALS: CERTIFICATE ZOOM LIGHTBOX & PROJECT DETAILS
+       =================================================================== -->
+  <div class="cert-lightbox" id="cert-lightbox" role="dialog" aria-modal="true" aria-labelledby="cert-lightbox-title"
+    aria-hidden="true" hidden>
+    <div class="cert-lightbox__bar">
+      <div class="cert-lightbox__info">
+        <h3 id="cert-lightbox-title">Certificate Preview</h3>
+        <p id="cert-lightbox-meta"></p>
+      </div>
+      <div class="cert-lightbox__actions">
+        <button type="button" class="hall-chip" id="cert-lightbox-zoom">Zoom In (1.8&times;)</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="hall-chip" id="cert-lightbox-original">Open
+          Original &nearr;</a>
+        <button type="button" class="hall-chip is-selected" id="cert-lightbox-close">Close Preview &times;</button>
+      </div>
+    </div>
+    <div class="cert-lightbox__stage">
+      <img id="cert-lightbox-img" class="cert-lightbox__img" alt="Zoomed certificate view">
+    </div>
+  </div>
+
+  <div class="realm-modal" id="project-modal" role="dialog" aria-modal="true" aria-label="Project details"
+    aria-hidden="true" hidden>
+    <div class="realm-modal__dialog">
+      <button type="button" class="realm-modal__close" id="project-modal-close" aria-label="Close modal">&times;</button>
+      <div id="project-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Environment Lazy-Loading Pill with Determinate Progress Bar & Live Toast -->
+  <div class="realm-loader-pill" id="realm-loader-pill" aria-hidden="true" role="status">
+    <div class="loader-pill__row">
+      <span class="loader-spinner" aria-hidden="true"></span>
+      <span id="realm-loader-text">Loading Environment&hellip;</span>
+      <span class="loader-pct" id="realm-loader-pct">0%</span>
+    </div>
+    <div class="loader-track" aria-hidden="true">
+      <span class="loader-fill" id="realm-loader-fill"></span>
+    </div>
+  </div>
+
+  <div class="spatial-toast" id="spatial-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.js"></script>
+  <script>
+    window.setTimeout(function () {
+      if (window.__LEO_REALM_BOOTED) return;
+      var wm = document.getElementById('intro-wordmark');
+      if (wm) {
+        wm.innerHTML =
+          '<p class="intro-wordmark__title">RUN WITH VITE SERVER</p>' +
+          '<p class="intro-wordmark__sub" style="max-width:48ch;margin:0.8rem auto 0;line-height:1.7;letter-spacing:0.06em;text-transform:none;color:#E6E0D2">' +
+          'This Vite + Three.js 3D app must be opened through the Vite dev server (<strong>http://127.0.0.1:5173/</strong> via <code>npm run dev</code>) rather than opening <code>index.html</code> directly as a static file.' +
+          '</p>';
+      }
+    }, 2800);
+  </script>
+</body>
+
+</html>

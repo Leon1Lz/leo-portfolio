@@ -1,0 +1,19 @@
+{
+  "name": "leo-developer-realm",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LEO — The Developer's Realm 3.0: Immersive 3D Medieval Fantasy Developer Portfolio with Guided Kingdom Exploration & 3D Hall of Credentials",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

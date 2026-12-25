@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="valyrian-silver" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6E0D2"/>
+      <stop offset="52%" stop-color="#AFC8E8"/>
+      <stop offset="100%" stop-color="#5B677B"/>
+    </linearGradient>
+    <linearGradient id="royal-gold" x1="16" y1="6" x2="48" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2DFA9"/>
+      <stop offset="50%" stop-color="#C5A45B"/>
+      <stop offset="100%" stop-color="#7D622A"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="8" fill="#090B10"/>
+  <rect x="3" y="3" width="58" height="58" rx="6" stroke="url(#royal-gold)" stroke-opacity="0.7" stroke-width="1.25"/>
+  <!-- Royal Gold Crown -->
+  <path d="M21 17L23 9L28 14L32 7L36 14L41 9L43 17H21Z" fill="url(#royal-gold)" fill-opacity="0.35" stroke="url(#royal-gold)" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Sculpted House of LEO Crowned Lion -->
+  <path d="M32 18L44 22L53 31L49 43L41 51L32 58L23 51L15 43L11 31L20 22L32 18Z" fill="#202630" fill-opacity="0.7" stroke="url(#valyrian-silver)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M22 27L32 23L42 27L40 39L32 47L24 39L22 27Z" fill="none" stroke="url(#royal-gold)" stroke-width="1.25" stroke-opacity="0.95" stroke-linejoin="round"/>
+  <path d="M26 33L32 37L38 33M32 37V43M28 43H36" stroke="#E6E0D2" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="27" cy="30.5" r="1.5" fill="#AFC8E8"/>
+  <circle cx="37" cy="30.5" r="1.5" fill="#AFC8E8"/>
+</svg>
