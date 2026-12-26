@@ -2,6 +2,7 @@
 node_modules/
 dist/
 .vercel/
+.netlify/
 
 # Legacy unused pre-3.0 root assets folder (active assets live in public/assets/)
 /assets/

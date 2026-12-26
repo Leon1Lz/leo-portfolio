@@ -1,6 +1,7 @@
 # LEO — The Developer's Realm 3.0
 
-**Live Portfolio:** [https://leon1lz.github.io/leo-portfolio/](https://leon1lz.github.io/leo-portfolio/)
+**Live Portfolio (Netlify):** [https://leo-developer-realm.netlify.app/](https://leo-developer-realm.netlify.app/)
+**Mirror (GitHub Pages):** [https://leon1lz.github.io/leo-portfolio/](https://leon1lz.github.io/leo-portfolio/)
 
 Interactive 3D medieval fantasy developer portfolio for **Kart Leonil T. Mendoza (LEO)** — Web Developer & UI/UX Designer.
 
